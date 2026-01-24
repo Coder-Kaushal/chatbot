@@ -28,8 +28,8 @@ export default async function handler(req, res) {
     // 🔥 GUARANTEED TEXT EXTRACTION
     const reply =
       data?.output?.[0]?.content?.[0]?.text ??
-      data?.output_text ??
-      "OpenAI returned no text";
+      data?.output?.[1]?.content?.[0]?.text ??
+      
 
     return res.status(200).json({ reply });
   } catch (err) {
