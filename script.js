@@ -5,7 +5,7 @@ const botAero = document.querySelector(".botaero img")
 const sendBtn = document.querySelector("#send-btn")
 const body = document.querySelector("body")
 
-const url = "netlify/functions/chat.js"
+const url = "/api/chat"
 
 const openBot = () => {
     document.querySelector(".bot-box-container").classList.add("remove")
@@ -49,16 +49,15 @@ const sendMessage = async () => {
       "Content-Type":"application/json",
     },
     body: JSON.stringify({
-      model: "gpt-5-nano",
-      input: `${promt}`,
+      prompt: promt,
     })
   }
   
   const response = await fetch(url, res)
   const data = await response.json();
-  console.log(data.output[1].content[0].text)
+  console.log(data)
   div.querySelector(".rotate").style.display = "none"
-  message_text_bot.innerText = data.output[1].content[0].text
+  message_text_bot.innerText = data.reply
   inputText.style.display = ""
   
 }
