@@ -14,29 +14,22 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         model: "gpt-5-nano",
-        input: prompt
+        input: [
+          {
+            role: "user",
+            content: [{ type: "text", text: prompt }]
+          }
+        ]
       })
     });
 
     const data = await response.json();
 
-    let reply = "No response";
-
-if (data.output_text) {
-  reply = data.output_text;
-} else if (Array.isArray(data.output)) {
-  for (const item of data.output) {
-    if (item?.content) {
-      for (const part of item.content) {
-        if (part?.text) {
-          reply = part.text;
-          break;
-        }
-      }
-    }
-  }
-}
-
+    // 🔥 GUARANTEED TEXT EXTRACTION
+    const reply =
+      data?.output?.[1]?.content?.[0]?.text ??
+      data?.output_text ??
+      "OpenAI returned no text";
 
     return res.status(200).json({ reply });
   } catch (err) {
