@@ -20,10 +20,23 @@ export default async function handler(req, res) {
 
     const data = await response.json();
 
-    const reply =
-      data.output_text ||
-      data.output?.[0]?.content?.[0]?.text ||
-      "No response";
+    let reply = "No response";
+
+if (data.output_text) {
+  reply = data.output_text;
+} else if (Array.isArray(data.output)) {
+  for (const item of data.output) {
+    if (item?.content) {
+      for (const part of item.content) {
+        if (part?.text) {
+          reply = part.text;
+          break;
+        }
+      }
+    }
+  }
+}
+
 
     return res.status(200).json({ reply });
   } catch (err) {
